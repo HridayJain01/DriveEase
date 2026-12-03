@@ -67,7 +67,7 @@ test('the text only goes live where it is true', () => {
   assert.deepEqual(routeLinks(pune), []);
   assert.deepEqual(areaLinks(pune), []);
   assert.deepEqual(typeLinks(pune, fleet), []);
-  assert.deepEqual(areaLinks({ ...site, serviceAreas: ['Andheri', 'Thane'] }).map((a) => a.slug), ['andheri']); // Thane has no text yet
+  assert.deepEqual(areaLinks({ ...site, serviceAreas: ['Andheri', 'Kalyan'] }).map((a) => a.slug), ['andheri']); // Kalyan has no text yet
   assert.deepEqual(areaLinks({ ...site, serviceAreas: undefined }), []);
   assert.deepEqual(typeLinks(site, fleet).map((t) => t.slug), ['hatchback', '7-seater', 'automatic']); // no sedan or SUV in this fleet
   assert.deepEqual(typeLinks(site, undefined), []);

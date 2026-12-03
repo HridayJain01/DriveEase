@@ -1,6 +1,11 @@
 // Validates a public enquiry. Returns { data, errors } — errors is keyed by field.
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+const isTime = (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const isPoint = (v) => {
+  const m = /^(-?\d{1,2}(?:\.\d{1,7})?),(-?\d{1,3}(?:\.\d{1,7})?)$/.exec(v);
+  return !!m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180;
+};
 // Numbers arrive as strings from forms and query strings; blank means "not given".
 const count = (v) => (v === '' || v === undefined || v === null ? null : Number(v));
 
@@ -15,9 +20,13 @@ export function validateEnquiry(body = {}) {
     email: str(body.email, 120).toLowerCase(),
     vehicle: str(body.vehicle, 200),
     pickupDate: str(body.pickupDate, 10),
+    pickupTime: str(body.pickupTime, 5),
     returnDate: str(body.returnDate, 10),
-    pickupLocation: str(body.pickupLocation, 120),
-    destination: str(body.destination, 120),
+    returnTime: str(body.returnTime, 5),
+    pickupLocation: str(body.pickupLocation, 200),
+    pickupPoint: str(body.pickupPoint, 40),
+    destination: str(body.destination, 200),
+    dropPoint: str(body.dropPoint, 40),
     message: str(body.message, 1000),
     tripType: TRIP_TYPES.includes(body.tripType) ? body.tripType : '',
     source: SOURCES.includes(body.source) ? body.source : 'form',
@@ -30,6 +39,9 @@ export function validateEnquiry(body = {}) {
   if (data.returnDate && !isDate(data.returnDate)) errors.returnDate = 'Pick a valid date.';
   if (!errors.pickupDate && !errors.returnDate && data.pickupDate && data.returnDate && data.returnDate < data.pickupDate)
     errors.returnDate = 'Return date must be on or after the pickup date.';
+  for (const k of ['pickupTime', 'returnTime']) if (data[k] && !isTime(data[k])) errors[k] = 'Pick a valid time.';
+  // A pin that isn't a real "lat,lon" is dropped quietly: the typed address still reaches the team.
+  for (const k of ['pickupPoint', 'dropPoint']) if (data[k] && !isPoint(data[k])) data[k] = '';
 
   const passengers = count(body.passengers);
   if (passengers !== null) {

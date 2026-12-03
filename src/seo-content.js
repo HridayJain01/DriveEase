@@ -175,6 +175,56 @@ export const ROUTES = [
       { q: 'Can I leave the rental car in Goa and fly back?', a: 'Tell us your dates and we will confirm on WhatsApp whether a one-way drop in Goa is possible for that trip.' },
     ],
   },
+  {
+    slug: 'mumbai-to-igatpuri', place: 'Igatpuri', trip: 'weekend',
+    suits: 'An SUV or sedan, with headlights you trust',
+    distance: 'About 120 to 130 km', time: 'About 2.5 to 3.5 hours', road: 'NH160 through Thane and Kasara Ghat',
+    title: 'Mumbai to Igatpuri car rental: monsoon drives',
+    h1: 'Mumbai to Igatpuri car rental',
+    slogan: 'Waterfalls, fog and a ghat that rewards a steady driver.',
+    description: 'Rent a car from Mumbai to Igatpuri: about 125 km and 3 hours through Kasara Ghat. Best in the monsoon, self-drive or with a driver.',
+    answer: 'Igatpuri is about 120 to 130 km from Mumbai, roughly 2.5 to 3.5 hours by car on NH160 through Thane and Kasara Ghat. It is at its best in the monsoon, when the valleys fill with waterfalls. An SUV or a sedan handles the ghat comfortably, and a driver helps if fog is heavy.',
+    paras: [
+      'Igatpuri sits at the top of Kasara Ghat, on the same road as the Nashik drive but about an hour sooner. The ghat carries a lot of heavy trucks, so expect slow stretches behind them on the climb, and overtake only where you can see well ahead.',
+      'Most people come for the rain. From July to September the hills around Igatpuri turn green, with waterfalls near Bhavali Dam, Camel Valley and on the road to Bhandardara. Those side roads are narrow and can be slippery, and fog often cuts visibility to a few car lengths, so plan to drive back in daylight.',
+      'Igatpuri is also home to the Dhamma Giri Vipassana centre, so some visitors only need a drop and a pickup ten days later. If that is your trip, tell us both dates and we will plan around them.',
+    ],
+    tips: [
+      'Leave Mumbai early to get past Thane and Bhiwandi before traffic builds.',
+      'In fog, use low beams and fog lamps, not hazard lights, while moving.',
+      'Bhandardara and Kalsubai are about an hour further on if you want a second day.',
+    ],
+    faqs: [
+      { q: 'How far is Igatpuri from Mumbai by car?', a: 'About 120 to 130 km, depending on where you start. It usually takes 2.5 to 3.5 hours, most of it on NH160 and the climb through Kasara Ghat.' },
+      { q: 'Is Igatpuri a good day trip from Mumbai?', a: 'Yes, if you start early and come back before dark. In the monsoon, fog on Kasara Ghat makes evening drives slower, so many people stay one night.' },
+      { q: 'Can you drop me at the Vipassana centre and pick me up later?', a: 'Share both dates and your pickup point on WhatsApp, and we will confirm what we can arrange for that trip.' },
+    ],
+  },
+  {
+    slug: 'mumbai-to-matheran', place: 'Matheran', trip: 'family',
+    suits: 'Any well-kept car, since you park before town',
+    distance: 'About 85 to 100 km', time: 'About 2.5 to 3 hours', road: 'Via Panvel or Badlapur to Neral, then the ghat road',
+    title: 'Mumbai to Matheran car rental: where to park',
+    h1: 'Mumbai to Matheran car rental',
+    slogan: 'Drive to the edge of town, then walk the rest.',
+    description: 'Rent a car from Mumbai to Matheran: about 90 km and under 3 hours to the Dasturi car park. Cars stop there. Self-drive or with a driver.',
+    answer: 'Matheran is about 85 to 100 km from Mumbai, roughly 2.5 to 3 hours by car to Neral and up the ghat road. Cars are not allowed into Matheran itself, so you park at Dasturi Naka and walk, ride or take a hand-pulled or e-rickshaw into town. Any well-kept car is fine for the drive.',
+    paras: [
+      'The no-cars rule changes how you plan. Your car waits at the Dasturi car park for the whole trip, so pack what you need in bags you can carry, or arrange porters at the gate. With a driver, they can drop you, take the car down and come back for the return.',
+      'The road from Neral to Dasturi is short but steep, with tight hairpin bends. Go slowly, use a low gear on the way down, and expect it to be crowded on weekends and holidays, when the car park can fill by late morning.',
+      'Matheran is a fine monsoon trip and a cool escape in summer. In heavy rain the red-earth paths in town turn muddy, so shoes with grip matter more than the car you choose.',
+    ],
+    tips: [
+      'Arrive early on weekends, before the Dasturi car park fills.',
+      'Carry only what you can manage on foot from the car park.',
+      'The Neral to Matheran toy train is a fun alternative for the last stretch when it is running.',
+    ],
+    faqs: [
+      { q: 'Can I drive my rental car into Matheran?', a: 'No. Matheran does not allow cars, so everyone parks at Dasturi Naka and goes on by foot, horse or rickshaw.' },
+      { q: 'How far is Matheran from Mumbai by road?', a: 'About 85 to 100 km, depending on where you start. Allow 2.5 to 3 hours to reach the Dasturi car park, more on holiday weekends.' },
+      { q: 'Should I take a driver to Matheran?', a: 'It helps if you would rather not handle the hairpin bends or wait for parking. The driver can drop you at the gate and meet you there later.' },
+    ],
+  },
 ];
 
 export const AREAS = [
@@ -295,6 +345,42 @@ export const AREAS = [
     faqs: [
       { q: 'Is it better to self-drive or take a driver in South Mumbai?', a: 'For most people, a driver, because parking near offices and landmarks is hard to find. If you are heading out of the city, self-drive works well once you reach Atal Setu or the Coastal Road.' },
       { q: 'Can I hire a car for a day of sightseeing in South Mumbai?', a: 'Yes. Share your stops and timing on WhatsApp, and we will suggest a car and driver and confirm what is included.' },
+    ],
+  },
+  {
+    within: 'Mumbai Metropolitan Region',
+    slug: 'thane', name: 'Thane', trip: 'family',
+    title: 'Car rental in Thane: self-drive or with driver',
+    h1: 'Car rental in Thane',
+    slogan: 'The quick way out towards Nashik and the hills.',
+    description: 'Car rental in Thane for family trips, drives to Nashik and Igatpuri, and days around the city. Self-drive or with a driver. Ask on WhatsApp.',
+    answer: 'Looking for a car on rent in Thane? Tell us your pickup point, whether that is near the station, on Ghodbunder Road or in Thane West, with your dates and group size. We reply on WhatsApp with the cars that fit. Starting in Thane puts you ahead of most Mumbai traffic for trips north and east.',
+    paras: [
+      'Thane is where the Mumbai–Nashik highway begins, so drives to Igatpuri, Nashik, Shirdi and Bhandardara start without crossing the city. For Lonavala and Pune, the usual way out runs through Shil Phata and Panvel to the Expressway.',
+      'Ghodbunder Road links Thane to the western suburbs and is often slow at peak hours, as is the stretch around Kalwa and Mumbra. If you have a flight or a fixed start time, tell us when you need to leave and we will allow for it.',
+    ],
+    goodFor: ['Trips to Nashik, Igatpuri and Shirdi', 'Family visits across Thane and Kalyan', 'Weekend drives without crossing Mumbai'],
+    faqs: [
+      { q: 'Is Thane a good place to start a trip to Nashik or Shirdi?', a: 'Yes. The highway towards Nashik starts here, so you skip most city traffic. Leave early to stay ahead of the trucks near Bhiwandi.' },
+      { q: 'Do you pick up from Ghodbunder Road and Thane West?', a: 'Tell us your exact pickup point on WhatsApp and we will confirm whether we can collect from there.' },
+    ],
+  },
+  {
+    within: 'Mumbai Metropolitan Region',
+    slug: 'navi-mumbai', name: 'Navi Mumbai', trip: 'airport',
+    title: 'Car rental in Navi Mumbai: Vashi, Kharghar & airport',
+    h1: 'Car rental in Navi Mumbai',
+    slogan: 'Right at the start of the Expressway, and next to the new airport.',
+    description: 'Car rental in Navi Mumbai: Vashi, Nerul, Kharghar and Panvel, plus Navi Mumbai Airport runs and Pune trips. Self-drive or with a driver.',
+    answer: 'Looking for a car on rent in Navi Mumbai? Share your pickup point in Vashi, Nerul, Belapur, Kharghar or Panvel, with your dates and plans, on WhatsApp. Navi Mumbai sits at the start of the Mumbai–Pune Expressway and near Navi Mumbai International Airport, which makes it a quick place to begin a trip.',
+    paras: [
+      'Being on this side of the harbour saves a lot of time. The Expressway starts at Kalamboli, so Lonavala and Pune are a straight run, and Alibaug is reached through Panvel without touching Mumbai. Atal Setu lands near Ulwe, linking Navi Mumbai to South Mumbai in well under an hour when traffic is light.',
+      'For flights from Navi Mumbai International Airport, share your flight time, address and how many bags are coming. Flying from the older airport in Andheri instead? Allow extra time for the Vashi bridge or Atal Setu and the city traffic after it.',
+    ],
+    goodFor: ['Navi Mumbai Airport pickups and drops', 'Quick starts to Lonavala, Pune and Alibaug', 'Business days around Vashi, Belapur and Airoli'],
+    faqs: [
+      { q: 'Do you arrange cars for Navi Mumbai International Airport?', a: 'Share your flight number, time and pickup or drop address on WhatsApp, and we will confirm the car and the meeting point for that flight.' },
+      { q: 'Is Navi Mumbai a good place to start a Pune trip?', a: 'Yes. The Expressway starts at Kalamboli, so from Navi Mumbai you skip the city traffic you would meet starting in Andheri or Bandra.' },
     ],
   },
 ];

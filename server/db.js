@@ -106,6 +106,7 @@ settingsSchema.pre('validate', function () {
 const enquirySchema = new Schema({
   name: String, phone: String, email: String, vehicle: String,
   pickupDate: String, returnDate: String, pickupLocation: String, destination: String, message: String,
+  pickupTime: String, returnTime: String, pickupPoint: String, dropPoint: String, // "14:30", "19.07600,72.87770"
   passengers: Number, luggage: Number, tripType: String,
   source: { type: String, default: 'form' },
   status: { type: String, enum: STATUSES, default: 'new' },

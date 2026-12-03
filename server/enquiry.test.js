@@ -15,6 +15,15 @@ test('flags bad fields', () => {
   assert.deepEqual(Object.keys(errors).sort(), ['email', 'name', 'phone', 'returnDate']);
 });
 
+test('keeps pickup/drop times and exact map pins, rejects bad ones', () => {
+  const ok = validateEnquiry({ name: 'Asha', phone: '9876543210', pickupTime: '09:30', returnTime: '23:59', pickupPoint: '19.09950,72.87440', dropPoint: '-33.8,151.2' });
+  assert.deepEqual(ok.errors, {});
+  assert.deepEqual([ok.data.pickupTime, ok.data.returnTime, ok.data.pickupPoint, ok.data.dropPoint], ['09:30', '23:59', '19.09950,72.87440', '-33.8,151.2']);
+  const bad = validateEnquiry({ name: 'Asha', phone: '9876543210', pickupTime: '24:00', returnTime: '9am', pickupPoint: '91,10', dropPoint: 'javascript:alert(1)' });
+  assert.deepEqual(Object.keys(bad.errors).sort(), ['pickupTime', 'returnTime']);
+  assert.deepEqual([bad.data.pickupPoint, bad.data.dropPoint], ['', '']);
+});
+
 test('ignores non-string input', () => {
   const { errors } = validateEnquiry({ name: { $gt: '' }, phone: ['9876543210'] });
   assert.ok(errors.name && errors.phone);

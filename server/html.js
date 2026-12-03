@@ -68,9 +68,10 @@ async function describe(path, site, vehicles, origin) {
     };
   }
   const meta = pageMeta(path, site);
-  if (path === '/fleet') return { ...meta, ld: [carList(meta.h1, vehicles)] };
-  if (path === '/blog') { const posts = await read.posts(); return { ...meta, data: { '/api/posts': posts } }; }
-  if (path === '/contact') return { ...meta, data: { '/api/reviews': await read.reviews() } };
+  const crumb = meta && !meta.noindex && path !== '/routes' && path !== '/car-rental' ? [crumbs([meta.h1 || meta.title, path])] : [];
+  if (path === '/fleet') return { ...meta, ld: [...crumb, carList(meta.h1, vehicles)] };
+  if (path === '/blog') { const posts = await read.posts(); return { ...meta, data: { '/api/posts': posts }, ld: crumb }; }
+  if (path === '/contact') return { ...meta, data: { '/api/reviews': await read.reviews() }, ld: crumb };
   if (path === '/which-car-fits') return { ...meta, updated: CONTENT_UPDATED, ld: [crumbs(['Fleet', '/fleet'], ['Which car fits?', path]), carList(meta.h1, vehicles), faqLd(FIT_FAQS)] };
 
   const routes = routeLinks(site).map((l) => ROUTES.find((r) => r.slug === l.slug));
@@ -83,7 +84,7 @@ async function describe(path, site, vehicles, origin) {
     ...meta, updated: CONTENT_UPDATED,
     ld: [crumbs(['Areas', '/car-rental']), listLd(meta.h1, areas.map((x) => [x.h1, `${origin}/car-rental/${x.slug}`]))],
   };
-  if (meta && path !== '/routes' && path !== '/car-rental') return meta;
+  if (meta && path !== '/routes' && path !== '/car-rental') return { ...meta, ld: crumb };
 
   const r = routes.find((x) => path === `/routes/${x.slug}`);
   if (r) {
@@ -103,7 +104,7 @@ async function describe(path, site, vehicles, origin) {
     ...landingMeta(area, site), updated: CONTENT_UPDATED,
     ld: [
       crumbs(['Areas', '/car-rental'], [area.name, path]),
-      { '@type': 'Service', name: area.h1, serviceType: 'Car rental', description: area.answer, url: `${origin}${path}`, provider, areaServed: { '@type': 'Place', name: area.name, containedInPlace: { '@type': 'City', name: 'Mumbai' } } },
+      { '@type': 'Service', name: area.h1, serviceType: 'Car rental', description: area.answer, url: `${origin}${path}`, provider, areaServed: { '@type': 'Place', name: area.name, containedInPlace: { '@type': 'Place', name: area.within || 'Mumbai' } } },
       faqLd(area.faqs),
     ],
   };
@@ -176,6 +177,12 @@ export function openingHours(text = '') {
   return { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: time(m[1], m[2], m[3]), closes: time(m[4], m[5], m[6]) };
 }
 
+// Map pin from the Google Maps link in Site details ("…/@19.07,72.87,15z" or "?q=19.07,72.87"), for local search.
+export function geoOf(url = '') {
+  const m = String(url).match(/(?:@|[?&](?:q|query|ll)=)(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
+  return m ? { '@type': 'GeoCoordinates', latitude: Number(m[1]), longitude: Number(m[2]) } : undefined;
+}
+
 // The city and the nearby areas listed in Site details.
 const areasOf = (site) => [cityOf(site), ...(site.serviceAreas || [])].filter(Boolean).map((name) => ({ '@type': 'Place', name }));
 // Social links that point at an actual profile, not just a network's home page.
@@ -211,6 +218,7 @@ export async function renderPage(req, res) {
     contactPoint: { '@type': 'ContactPoint', telephone: site.phone, contactType: 'customer service' },
     openingHoursSpecification: openingHours(site.hours),
     hasMap: site.mapUrl || undefined,
+    geo: geoOf(site.mapUrl),
     logo: `${origin}/icon-512.png`,
     image: previewImage(cover) || undefined,
     sameAs: profiles(site.socials),

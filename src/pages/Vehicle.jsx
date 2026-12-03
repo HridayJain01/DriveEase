@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { ErrorState, Icon, Seo, spec, VehicleCard } from '../components.jsx';
+import { ErrorState, Icon, Perks, Seo, spec, VehicleCard } from '../components.jsx';
 import { CompareButton, EnquireButton, Gallery, SaveButton, ShareCarButton } from '../features.jsx';
 import { assess, TIERS, tripNoun } from '../concierge/match.js';
 import { useApi } from '../lib.js';
@@ -49,6 +49,8 @@ export default function Vehicle() {
                 <ul className="features">{v.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
               </>
             )}
+            <h2 className="h-small">With every rental</h2>
+            <Perks compact />
           </div>
         </div>
         <aside className="vehicle-side">

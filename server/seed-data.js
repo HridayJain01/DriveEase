@@ -115,6 +115,38 @@ export const vehicles = [
 
 export const posts = [
   {
+    slug: 'driving-the-mumbai-pune-expressway-in-the-monsoon',
+    title: 'Driving the Mumbai–Pune Expressway in the monsoon',
+    excerpt: 'Fog in the ghat, water on the road and weekend crowds: how to plan a safe rainy-season drive to Lonavala or Pune.',
+    cover: unsplash('1596829568009-bc436aac1b63'),
+    publishedAt: '2026-12-03', published: true,
+    body: `The Mumbai–Pune Expressway is the fastest way to Lonavala and Pune, and in the monsoon it is also the most beautiful. The ghat section between Khopoli and Lonavala gets fog, heavy rain and waterfalls right beside the road, so the drive needs more time and more care than it does in the dry months.
+
+All times here are approximate, and they depend on traffic and where in Mumbai you start.
+
+## When to leave
+
+- Leave early. Before 7 am on a weekend you will miss most of the crowd heading for Lonavala.
+- Come back before Sunday afternoon, or after dark only if fog is light.
+- Check the forecast and traffic before you set off. Heavy-rain warnings for the ghats are a good reason to wait a few hours.
+
+## Driving through the ghat
+
+- Keep your headlights on low beam all day. Use fog lamps if the car has them.
+- Do not drive with hazard lights on. Other drivers can't tell whether you are moving or stopped, and you can't signal a lane change.
+- Leave at least twice your usual gap. Wet roads double the distance it takes to stop.
+- Stay out of the right lane on the climb unless you are overtaking, and give heavy trucks plenty of room.
+- Use a lower gear on the way down instead of riding the brakes.
+
+## Stopping
+
+Stopping on the Expressway shoulder to look at a waterfall is dangerous and often not allowed. Use the food plazas and the official viewpoints, and only pull over on the shoulder in an emergency, with hazard lights on and everyone out of the car behind the barrier.
+
+## Which car suits it
+
+Almost any well-kept car handles the Expressway. With a family and bags, an SUV or seven-seater is more comfortable through the ghat. If you would rather not drive in fog, ask about a car with a driver. See our [Mumbai to Lonavala](/routes/mumbai-to-lonavala) and [Mumbai to Pune](/routes/mumbai-to-pune) pages for distances and tips, then tell us your dates on WhatsApp.`,
+  },
+  {
     slug: 'what-decides-car-rental-cost-in-mumbai',
     title: 'What decides the cost of a car rental in Mumbai?',
     excerpt: 'There is no price list here, but these are the six things that move the cost, and what to ask before you confirm.',

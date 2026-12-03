@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { CardSkeletons, CtaBand, GoogleReviewLink, Icon, ReviewList, Seo, TripComposer, VehicleCard } from '../components.jsx';
+import { CardSkeletons, CtaBand, GoogleReviewLink, Icon, Perks, ReviewList, Seo, TripComposer, VehicleCard } from '../components.jsx';
 import { formatDate, heroSrcSet, img, telLink, tripMessage, useApi, waLink } from '../lib.js';
 import { calm, refreshScroll, Reveal, useScrollEffect } from '../motion.jsx';
 import { TRIPS } from '../concierge/match.js';
@@ -18,6 +18,12 @@ export default function Home() {
     <>
       <Seo {...pageMeta('/', site)} />
       <Hero site={site} vehicles={vehicles} lead={lead} />
+      <section className="section wrap perks-band" aria-labelledby="perks-h">
+        <Reveal className="section-head">
+          <div><p className="eyebrow">Included with every car</p><h2 id="perks-h">Delivered to your door. <em>Ready to drive.</em></h2></div>
+        </Reveal>
+        <Reveal><Perks /></Reveal>
+      </section>
       <ConciergeBand vehicles={vehicles} />
       {site && lead && <Story site={site} car={lead} />}
       <FleetRail site={site} vehicles={vehicles} />

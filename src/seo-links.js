@@ -3,7 +3,7 @@ import { cityOf } from './seo.js';
 // The list of landing pages, small enough for the main bundle (footer and home page links).
 // Their full text is in seo-content.js, which only loads when one of the pages opens.
 
-export const CONTENT_UPDATED = '2026-11-05'; // change this when the text in seo-content.js changes
+export const CONTENT_UPDATED = '2026-12-03'; // change this when the text in seo-content.js changes
 
 const ROUTES = [
   { slug: 'mumbai-to-lonavala', place: 'Lonavala' },
@@ -13,6 +13,8 @@ const ROUTES = [
   { slug: 'mumbai-to-alibaug', place: 'Alibaug' },
   { slug: 'mumbai-to-mahabaleshwar', place: 'Mahabaleshwar' },
   { slug: 'mumbai-to-goa', place: 'Goa' },
+  { slug: 'mumbai-to-igatpuri', place: 'Igatpuri' },
+  { slug: 'mumbai-to-matheran', place: 'Matheran' },
 ];
 
 const AREAS = [
@@ -23,6 +25,8 @@ const AREAS = [
   { slug: 'powai', name: 'Powai' },
   { slug: 'borivali', name: 'Borivali' },
   { slug: 'south-mumbai', name: 'South Mumbai' },
+  { slug: 'thane', name: 'Thane' },
+  { slug: 'navi-mumbai', name: 'Navi Mumbai' },
 ];
 
 const CAR_TYPES = [

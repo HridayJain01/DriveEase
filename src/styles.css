@@ -1013,3 +1013,45 @@ html:has(dialog[open]) { overflow: hidden; } /* the page behind a sheet stays st
 @media (max-width: 380px) {
   .car-actions .btn { padding: 0 12px; }
 }
+
+/* ---------- Pickup / drop spot search (src/place.jsx) ---------- */
+.place { position: relative; }
+.place > label > span { display: block; padding: 0; margin-bottom: 8px; font: 500 .66rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.place > label > span em { color: var(--danger); font-style: normal; }
+.place-box { position: relative; display: flex; align-items: center; }
+.place-box > svg { position: absolute; left: 14px; color: var(--accent-text); pointer-events: none; }
+.field .place-box input { padding-left: 44px; padding-right: 92px; }
+.place-locate, .place-pin { position: absolute; right: 6px; display: inline-flex; align-items: center; gap: 4px; height: 38px; border-radius: 10px; border: 0; background: var(--fill-2); color: var(--text); cursor: pointer; text-decoration: none; }
+.place-locate { width: 38px; justify-content: center; }
+.place-locate:hover { background: var(--fill-3); }
+.place-pin { padding: 0 10px; font: 600 .74rem var(--font-body); color: #1f7a3d; background: rgba(31, 122, 61, .1); }
+.place-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; margin: 0; padding: 6px; list-style: none;
+  max-height: 290px; overflow-y: auto; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text);
+  box-shadow: 0 24px 50px -20px var(--shadow); animation: rise .2s var(--ease) both;
+}
+.place-list li { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; font-size: .9rem; line-height: 1.35; cursor: pointer; }
+.place-list li svg { flex: none; margin-top: 1px; color: var(--muted); }
+.place-list li[aria-selected='true'], .place-list li:hover { background: var(--fill-2); }
+.place-list .place-status { color: var(--muted); cursor: default; }
+.place-list .place-status:hover { background: none; }
+.place-note { margin-top: 6px; color: var(--muted); font-size: .8rem; }
+
+/* ---------- Included with every car ---------- */
+.perks-band { padding-bottom: 0; }
+.perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.perks li { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 22px; border: 1px solid var(--line); background: var(--card-bg); transition: transform .4s var(--ease), border-color .3s, box-shadow .4s var(--ease); }
+.perks strong { display: block; font: 600 1.02rem/1.25 var(--font-body); }
+.perks small { display: block; margin-top: 4px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.perk-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--amber-soft); color: var(--accent-text); }
+@media (hover: hover) { .perks:not(.perks-compact) li:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 20px 40px -24px var(--shadow); } }
+.perks-compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.perks-compact li { padding: 10px 12px; border-radius: 14px; align-items: center; }
+.perks-compact strong { font-size: .9rem; font-weight: 500; }
+.perks-compact .perk-icon { width: 34px; height: 34px; border-radius: 10px; }
+.a-when { display: block; color: var(--muted, #667); font-size: .86em; }
+@media (min-width: 961px) {
+  .perks:not(.perks-compact) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .perks:not(.perks-compact) li:first-child { grid-column: span 2; background: radial-gradient(120% 120% at 100% 0%, var(--amber-soft), transparent 60%), var(--card-bg); }
+  .perks:not(.perks-compact) li:first-child strong { font-size: 1.25rem; }
+}

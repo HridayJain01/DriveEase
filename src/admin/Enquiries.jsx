@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components.jsx';
-import { formatDate, telLink, today, useApi, waLink } from '../lib.js';
+import { formatDate, formatTime, telLink, today, useApi, waLink } from '../lib.js';
+
+const spot = (text, point) => text && (point
+  ? <a href={`https://maps.google.com/?q=${point}`} target="_blank" rel="noreferrer">{text} <small>(map)</small></a>
+  : text);
+const when = (date, time) => (date || time) && <span className="a-when">{[date && formatDate(date), formatTime(time)].filter(Boolean).join(', ')}</span>;
 import { tripLabel } from '../concierge/match.js';
 import { api, toast } from './api.js';
 
@@ -138,8 +143,8 @@ function EnquiryCard({ e, site, onUpdate, onRemove, onNote }) {
         {e.email && <div><dt>Email</dt><dd><a href={`mailto:${e.email}`}>{e.email}</a></dd></div>}
         {e.vehicle && <div><dt>Car</dt><dd>{e.vehicle}</dd></div>}
         {e.tripType && <div><dt>Trip</dt><dd>{tripLabel(e.tripType)}</dd></div>}
-        {(e.pickupDate || e.returnDate) && <div><dt>Dates</dt><dd>{[e.pickupDate, e.returnDate].filter(Boolean).map((d) => formatDate(d)).join(' → ')}</dd></div>}
-        {(e.pickupLocation || e.destination) && <div><dt>Route</dt><dd>{[e.pickupLocation, e.destination].filter(Boolean).join(' → ')}</dd></div>}
+        {(e.pickupLocation || e.pickupDate || e.pickupTime) && <div><dt>Pickup</dt><dd>{spot(e.pickupLocation, e.pickupPoint)}{when(e.pickupDate, e.pickupTime)}</dd></div>}
+        {(e.destination || e.returnDate || e.returnTime) && <div><dt>Drop</dt><dd>{spot(e.destination, e.dropPoint)}{when(e.returnDate, e.returnTime)}</dd></div>}
         {people && <div><dt>Group</dt><dd>{people}</dd></div>}
       </dl>
       {e.message && <p className="a-message">{e.message}</p>}

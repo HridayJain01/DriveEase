@@ -341,6 +341,10 @@ test('opening hours become Google data only when they can be read for certain', 
   assert.equal(openingHours('Daily 12 am - 12 pm').opens, '00:00');
   assert.equal(openingHours('Mon to Sat, call us'), undefined);
   assert.equal(openingHours(''), undefined);
+  const { geoOf } = await import('./html.js');
+  assert.deepEqual(geoOf('https://www.google.com/maps/place/X/@19.0760,72.8777,15z'), { '@type': 'GeoCoordinates', latitude: 19.076, longitude: 72.8777 });
+  assert.equal(geoOf('https://maps.google.com/?q=19.1,72.9').longitude, 72.9);
+  assert.equal(geoOf('https://maps.app.goo.gl/abc'), undefined);
 });
 
 test('sample-content mode needs an explicit switch and never saves or shows placeholders', async () => {

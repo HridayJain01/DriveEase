@@ -54,13 +54,25 @@ export { heroSrcSet, img, srcSet } from './images.js';
 export const formatDate = (iso, opts = { day: 'numeric', month: 'short', year: 'numeric' }) =>
   iso ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso).toLocaleDateString('en-IN', opts) : '';
 
+// "14:30" → "2:30 pm"
+export const formatTime = (hhmm) => {
+  const m = /^(\d{2}):(\d{2})$/.exec(hhmm || '');
+  if (!m) return '';
+  const h = Number(m[1]);
+  return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'am' : 'pm'}`;
+};
+
+const when = (date, time) => [date && formatDate(date, { weekday: 'short', day: 'numeric', month: 'short' }), formatTime(time)].filter(Boolean).join(', ');
+const pin = (point) => (point ? `\n📍 https://maps.google.com/?q=${point}` : '');
+
 export function tripMessage(base, t) {
   const lines = [
     t.trip && `Trip: ${t.trip}`,
     t.car && `Car: ${t.car}`,
-    t.from && `Pickup: ${t.from}`,
-    t.to && `Drop-off: ${t.to}`,
-    (t.start || t.end) && `Dates: ${[t.start, t.end].filter(Boolean).map((d) => formatDate(d, { day: 'numeric', month: 'short' })).join(' → ')}`,
+    t.from && `Pickup: ${t.from}${pin(t.fromPoint)}`,
+    (t.start || t.startTime) && `Pickup time: ${when(t.start, t.startTime)}`,
+    t.to && `Drop: ${t.to}${pin(t.toPoint)}`,
+    (t.end || t.endTime) && `Drop time: ${when(t.end, t.endTime)}`,
   ].filter(Boolean);
   return lines.length ? `${base}\n\n${lines.join('\n')}\n\nPlease share availability and rates.` : base;
 }

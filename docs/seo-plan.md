@@ -23,12 +23,15 @@ Each search phrase has one page, so our own pages don't compete with each other.
 | `/routes/mumbai-to-alibaug` | Mumbai to Alibaug car rental | Alibaug by road or ferry |
 | `/routes/mumbai-to-mahabaleshwar` | Mumbai to Mahabaleshwar car rental | Mahabaleshwar by car from Mumbai |
 | `/routes/mumbai-to-goa` | Mumbai to Goa car rental | Mumbai to Goa by road, NH48 or NH66 |
+| `/routes/mumbai-to-igatpuri` | Mumbai to Igatpuri car rental | Igatpuri monsoon drive, Kasara Ghat |
+| `/routes/mumbai-to-matheran` | Mumbai to Matheran car rental | Matheran car parking, Dasturi Naka |
 | `/car-rental/mumbai-airport` | car rental at Mumbai Airport | Mumbai Airport pickup car |
-| `/car-rental/andheri`, `/bandra`, `/dadar`, `/powai`, `/borivali`, `/south-mumbai` | car rental in (area) | car on rent in (area) |
+| `/car-rental/andheri`, `/bandra`, `/dadar`, `/powai`, `/borivali`, `/south-mumbai`, `/thane`, `/navi-mumbai` | car rental in (area) | car on rent in (area) |
 | `/cars/hatchback`, `/sedan`, `/suv`, `/7-seater`, `/automatic` | (type) on rent in Mumbai | which type suits a trip |
 | `/blog/weekend-drives-from-mumbai` | weekend drives from Mumbai | road trips near Mumbai |
 | `/blog/mumbai-airport-pickup-checklist` | Mumbai airport pickup | which Mumbai airport or terminal |
 | `/blog/what-decides-car-rental-cost-in-mumbai` | car rental cost in Mumbai | what affects rental cost, with no prices quoted |
+| `/blog/driving-the-mumbai-pune-expressway-in-the-monsoon` | Mumbai Pune Expressway monsoon | ghat driving in rain |
 | `/blog/self-drive-or-with-driver` | self-drive or with driver | which is better for a Mumbai trip |
 | `/which-car-fits` | which car fits my group and bags | how many suitcases fit in a sedan or 7-seater |
 
@@ -60,11 +63,10 @@ The footer links to every route, area and car type, so every page is at most two
 
 Add these one at a time, only where you can say something useful:
 
-1. Driving the Mumbai–Pune Expressway in the monsoon.
-2. Thane or Navi Mumbai as area pages, only if the business really serves them.
-3. A page about hiring several cars for a wedding, using real examples once you have them.
-4. More routes, such as Igatpuri, Kolhapur or Matheran, if people ask about them on WhatsApp.
-5. A short Hindi page, if customers ask in Hindi and the client can check the wording.
+1. Done (Dec 2026): monsoon Expressway article, Igatpuri and Matheran routes, Thane and Navi Mumbai areas. The two area pages only go live once "Thane" or "Navi Mumbai" is added to service areas in Site details.
+2. A page about hiring several cars for a wedding, using real examples once you have them.
+3. More routes, such as Kolhapur or Bhandardara, if people ask about them on WhatsApp.
+4. A short Hindi page, if customers ask in Hindi and the client can check the wording.
 
 The best ideas come from questions customers already ask on WhatsApp, and from the searches shown in Search Console.
 

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } fr
 import { img, srcSet, telLink, today, tripMessage, useApi, waLink } from './lib.js';
 import { refreshScroll, Reveal } from './motion.jsx';
 import { Icon } from './icons.jsx';
+import { PlaceInput } from './place.jsx';
 import { Announcer, CompareButton, CompareTray, EnquireButton, EnquiryDialog, SaveButton } from './features.jsx';
 import { garage, useStore } from './stores.js';
 import { whatsappUrl } from './whatsapp.js';
@@ -365,12 +366,40 @@ export function ErrorState({ error, what = 'page' }) {
   );
 }
 
+/* ---------- What every rental includes (from the client, Nov 2026) ---------- */
+export const PERKS = [
+  { icon: 'home', title: 'Home delivery', text: 'We bring the car to your door, office or the airport, and collect it from your drop spot.' },
+  { icon: 'fuel', title: '20–30% fuel in the tank', text: 'Enough to get going. No hunting for a pump the moment you start.' },
+  { icon: 'tag', title: 'FASTag with ₹200+', text: 'Every car has a FASTag with at least ₹200 balance for tolls.' },
+  { icon: 'shield', title: 'Maintained and sanitised', text: 'Serviced on schedule and cleaned inside and out before every trip.' },
+  { icon: 'route', title: 'Live tracking, 24/7', text: 'Every car is GPS-tracked round the clock, so help can find you fast.' },
+  { icon: 'clock', title: 'Open 24/7', text: 'Early flight or late return, we pick up and drop off at any hour.' },
+  { icon: 'qr', title: 'Scan for help', text: 'A QR code in the car connects you to our support team in one scan.' },
+];
+
+export function Perks({ compact = false }) {
+  return (
+    <ul className={`perks${compact ? ' perks-compact' : ''}`}>
+      {PERKS.map((p) => (
+        <li key={p.title}>
+          <span className="perk-icon"><Icon name={p.icon} size={compact ? 18 : 22} /></span>
+          <span><strong>{p.title}</strong>{!compact && <small>{p.text}</small>}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ---------- Quick enquiry: pickup, drop, car → WhatsApp ---------- */
 export function TripComposer({ site, vehicles, fixedCar, title = 'Get a quote on WhatsApp' }) {
-  const [t, setT] = useState({ from: '', to: '', car: fixedCar || '' });
+  const [t, setT] = useState({ from: '', fromPoint: '', to: '', toPoint: '', start: '', startTime: '', end: '', endTime: '', car: fixedCar || '' });
   const set = (k) => (e) => setT((s) => ({ ...s, [k]: e.target.value }));
+  const setPlace = (k) => (p) => setT((s) => ({ ...s, [k]: p.text, [`${k}Point`]: p.point }));
   const message = site ? tripMessage(site.whatsappMessage, t) : '';
-  const formLink = `/contact?${new URLSearchParams(Object.entries({ vehicle: t.car, pickupLocation: t.from, destination: t.to }).filter(([, v]) => v))}#enquiry`;
+  const formLink = `/contact?${new URLSearchParams(Object.entries({
+    vehicle: t.car, pickupLocation: t.from, pickupPoint: t.fromPoint, destination: t.to, dropPoint: t.toPoint,
+    pickupDate: t.start, pickupTime: t.startTime, returnDate: t.end, returnTime: t.endTime,
+  }).filter(([, v]) => v))}#enquiry`;
 
   const navigate = useNavigate();
   function send(e) {
@@ -384,8 +413,16 @@ export function TripComposer({ site, vehicles, fixedCar, title = 'Get a quote on
   return (
     <form className="composer" action="/contact" onSubmit={send} aria-labelledby="composer-title">
       <h2 id="composer-title" className="composer-title">{title}</h2>
-      <label className="field field-icon"><span>Pickup</span><Icon name="pin" size={18} /><input name="pickupLocation" value={t.from} onChange={set('from')} placeholder="e.g. Airport T2" maxLength={120} required /></label>
-      <label className="field field-icon"><span>Drop-off</span><Icon name="pin" size={18} /><input name="destination" value={t.to} onChange={set('to')} placeholder="e.g. Lonavala" maxLength={120} /></label>
+      <PlaceInput label="Pickup spot" name="pickupLocation" value={{ text: t.from, point: t.fromPoint }} onChange={setPlace('from')} placeholder="Search an address, building or landmark" required locate />
+      <div className="field-row">
+        <label className="field"><span>Pickup date</span><input type="date" name="pickupDate" value={t.start} min={today()} onChange={set('start')} /></label>
+        <label className="field"><span>Time</span><input type="time" name="pickupTime" value={t.startTime} onChange={set('startTime')} /></label>
+      </div>
+      <PlaceInput label="Drop spot" name="destination" value={{ text: t.to, point: t.toPoint }} onChange={setPlace('to')} placeholder="Where should we collect the car?" />
+      <div className="field-row">
+        <label className="field"><span>Drop date</span><input type="date" name="returnDate" value={t.end} min={t.start || today()} onChange={set('end')} /></label>
+        <label className="field"><span>Time</span><input type="time" name="returnTime" value={t.endTime} onChange={set('endTime')} /></label>
+      </div>
       {!fixedCar && (
         <label className="field field-icon"><span>Car</span><Icon name="car" size={18} />
           <select name="vehicle" value={t.car} onChange={set('car')}>
@@ -402,7 +439,7 @@ export function TripComposer({ site, vehicles, fixedCar, title = 'Get a quote on
 }
 
 /* ---------- Enquiry form ---------- */
-const FIELDS = ['name', 'phone', 'email', 'vehicle', 'pickupDate', 'returnDate', 'pickupLocation', 'destination', 'passengers', 'luggage', 'message', 'tripType', 'source'];
+const FIELDS = ['name', 'phone', 'email', 'vehicle', 'pickupDate', 'pickupTime', 'returnDate', 'returnTime', 'pickupLocation', 'pickupPoint', 'destination', 'dropPoint', 'passengers', 'luggage', 'message', 'tripType', 'source'];
 
 export function EnquiryForm({ site, initial = {} }) {
   const { data: vehicles } = useApi('/api/vehicles');
@@ -412,6 +449,7 @@ export function EnquiryForm({ site, initial = {} }) {
   const [startOpen] = useState(() => FIELDS.some((f) => f !== 'name' && f !== 'phone' && initial[f])); // arrived with a trip filled in
 
   const set = (k) => (e) => { setValues((v) => ({ ...v, [k]: e.target.value })); setErrors((x) => ({ ...x, [k]: undefined })); };
+  const setPlace = (k, pk) => (p) => { setValues((v) => ({ ...v, [k]: p.text, [pk]: p.point })); setErrors((x) => ({ ...x, [k]: undefined })); };
 
   async function submit(e) {
     e.preventDefault();
@@ -462,13 +500,15 @@ export function EnquiryForm({ site, initial = {} }) {
           {vehicles?.map((v) => <option key={v.slug} value={v.name}>{v.name} · {v.category}</option>)}
         </select>
       </label>
+      <PlaceInput label="Pickup spot" name="pickupLocation" value={{ text: values.pickupLocation, point: values.pickupPoint }} onChange={setPlace('pickupLocation', 'pickupPoint')} placeholder="Search an address, building or landmark" locate error={errors.pickupLocation} />
       <div className="field-row">
         {field('pickupDate', 'Pickup date', { type: 'date', min: today() })}
-        {field('returnDate', 'Return date', { type: 'date', min: values.pickupDate || today() })}
+        {field('pickupTime', 'Pickup time', { type: 'time' })}
       </div>
+      <PlaceInput label="Drop spot" name="destination" value={{ text: values.destination, point: values.dropPoint }} onChange={setPlace('destination', 'dropPoint')} placeholder="Where should we collect the car?" error={errors.destination} />
       <div className="field-row">
-        {field('pickupLocation', 'Pickup location', { maxLength: 120 })}
-        {field('destination', 'Destination', { maxLength: 120 })}
+        {field('returnDate', 'Drop date', { type: 'date', min: values.pickupDate || today() })}
+        {field('returnTime', 'Drop time', { type: 'time' })}
       </div>
       <div className="field-row">
         {field('passengers', 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 60, placeholder: 'e.g. 4' })}
