@@ -1055,3 +1055,7 @@ html:has(dialog[open]) { overflow: hidden; } /* the page behind a sheet stays st
   .perks:not(.perks-compact) li:first-child { grid-column: span 2; background: radial-gradient(120% 120% at 100% 0%, var(--amber-soft), transparent 60%), var(--card-bg); }
   .perks:not(.perks-compact) li:first-child strong { font-size: 1.25rem; }
 }
+.place-list li strong { display: block; font-weight: 600; }
+.place-list li small { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; }
+.place-list .place-credit { justify-content: flex-end; padding: 6px 10px 2px; color: var(--muted); font-size: .7rem; cursor: default; }
+.place-list .place-credit:hover { background: none; }
